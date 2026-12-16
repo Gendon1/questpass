@@ -1,0 +1,4 @@
+questpass-state.txt
+.env
+node_modules/
+*.key
