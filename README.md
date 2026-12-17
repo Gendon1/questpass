@@ -68,3 +68,27 @@ Honest scope note: the public demo page runs the mock vault in-browser so
 anyone can try the UX with no key; the live TEE check runs through the
 agent (`agent/vault.mjs` T3Vault + `contract/register.mjs`). Traction is
 counted from real agent invocations across unique DIDs, not demo clicks.
+
+## Become a tester in 2 minutes
+
+Real traction = real unique DIDs sealing records and running checks.
+You can be one, free, no capital:
+
+1. Claim free test credits + your key at https://www.terminal3.io/claim-page
+   (shown once — save it; never commit it).
+2. Clone this repo, then:
+
+```bash
+export T3N_API_KEY="your-key"
+npm i @terminal3/t3n-sdk
+node tester.mjs 2000 ID        # your birth year + country code
+```
+
+3. You authenticate as your own `did:t3n`, seal `{birth_year, country}`
+   into contract 1313's TEE vault, grant the QuestPass agent check-only
+   access, and get boolean answers back. Screenshot the `TESTER_DID` +
+   `CHECK` lines and send them to Arsa — that is the traction proof.
+   Dry run first if you like: `node tester.mjs --dry-run 2000 ID`.
+
+Your record stays sealed under your DID; the agent can never read it,
+only ask `min_age` / `country_in`. Delete it anytime via `forget`.

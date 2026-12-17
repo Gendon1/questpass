@@ -66,6 +66,30 @@
     <button id="copy">Copy share text</button>
   </div>
 
+  <div class="card" id="tester">
+    <strong>Become a real tester in 2 minutes 🧪</strong>
+    <p class="fine">This page is the UX demo. The real thing runs on Terminal&nbsp;3
+    testnet: contract <code>1313</code> live in a TEE enclave. Claim free test
+    credits, seal your own record under your own DID, and watch the agent get
+    booleans only:</p>
+    <pre>export T3N_API_KEY="your-key"   # free: terminal3.io/claim-page
+npm i @terminal3/t3n-sdk
+node tester.mjs 2000 ID</pre>
+    <p class="fine"><a href="https://github.com/Gendon1/questpass#become-a-tester-in-2-minutes" style="color:var(--acc)">Full tester guide →</a>
+    Screenshot your <code>TESTER_DID</code> + <code>CHECK</code> output and send it to
+    Arsa — every unique DID is real traction for the grant.</p>
+  </div>
+
+  <div class="card" id="livestats">
+    <strong>Live on T3N testnet</strong>
+    <div class="row"><span>Vault contract</span><span>1313 ✓</span></div>
+    <div class="row"><span>Agent (check-only)</span><span>funded ✓</span></div>
+    <div class="row"><span>Unique tester DIDs</span><span id="testers">counting…</span></div>
+    <div class="row"><span>Boolean checks served</span><span id="checks">counting…</span></div>
+    <p class="fine">Updated from the traction evidence log as testers seal records.
+    No raw data is ever shown — there is none to show.</p>
+  </div>
+
   <div class="card">
     <strong>For game developers</strong>
     <p class="fine">One gate check from your backend — the agent asks the vault,
@@ -106,7 +130,7 @@ const { allowed } = await checkGate(vault, playerDid, "adult-18");</pre>
     $("gsea").innerHTML = yn(age >= 18 && SEA.includes(country));
     $("result").style.display = "block";
     $("sharetext").textContent =
-      "I just sealed a QuestPass 🛡️ — games can check my age gate without ever seeing my birthday. Private by design, powered by @terminal3io TEE vaults. Try it:";
+      "I just sealed a QuestPass 🛡️ — games can check my age gate without ever seeing my birthday. Private by design, powered by @terminal3io TEE vaults. Try it: https://gendon1.github.io/questpass/";
     $("share").style.display = "block";
     stats();
     $("result").scrollIntoView({ behavior: "smooth" });
